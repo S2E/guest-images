@@ -28,5 +28,11 @@ timeout 5
 tasklist /fi "imagename eq ngen.exe" 2>&1 | find ":" > nul
 if "%ERRORLEVEL%"=="1" goto wait
 
+ver | find "10.0" > nul
+if not %ERRORLEVEL% == 0 goto not10
+echo ==^> Disabling maintenance work
+PowerShell.exe -ExecutionPolicy Unrestricted -File disable_maintenance.ps1
+:not10
+
 timeout 60
 shutdown /r /t 0

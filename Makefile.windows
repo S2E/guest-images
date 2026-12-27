@@ -251,7 +251,8 @@ define TEMPLATE_BASE_WINDOWS_IMAGE
 	fi
 
 	if [ "x$(findstring 10pro,$(call TO_VAR_OS_VERSION,$1))" != "x" ]; then \
-		virt-win-reg $(OUTDIR)/$1/image.raw.s2e --merge $(SRC)/Windows/install_scripts/win10_login.reg; \
+		virt-win-reg $(OUTDIR)/$1/image.raw.s2e --merge $(SRC)/Windows/install_scripts/win10_login.reg && \
+		virt-win-reg $(OUTDIR)/$1/image.raw.s2e --merge $(SRC)/Windows/install_scripts/win10_maintenance.reg; \
 	fi
 
 	@# *** Reboot in TCG mode to install the CPU driver
