@@ -361,12 +361,34 @@ windows_archives: $(WINDOWS_ARCHIVES)
 #   - it won't be possible to use virsh when we implement app snapshots, because the file system  would be in an
 #     inconsistent state (part of files may reside in the buffer cache in the snapshotted ram).
 #
-# This command sets up guest forwarding for QEMU: the guest connects to 10.0.2.100:1234 and QEMU
-# automatically redirects this to localhost:$(QEMU_FTP_PORT).
+# The guest must not access the internet while the image is built, so that
+# Windows and the applications do not download updates or synchronize the
+# clock. restrict=on drops every connection from the guest except those to the
+# guestfwd entries.
 #
-# We cannott restrict the guest from accessing the internet by using restrict=y because that would deny access
-# to the passive ports that the FTP server would create and it is impractical to add many guestfwd entries.
-NETFWD := -net user,net=10.0.2.0/16,dhcpstart=10.0.2.10,host=10.0.2.2,restrict=n,guestfwd=tcp:10.0.2.100:1234-tcp:127.0.0.1:$(QEMU_FTP_PORT)
+# The guest connects to the FTP server at 10.0.2.100:1234. For each connection
+# to that port or to a passive port, QEMU starts socat, which connects to the
+# matching port of the FTP server on localhost. A guestfwd to a character device
+# does not work here. QEMU connects such a device only once, when it starts, so
+# it allows a single control connection and cannot reach a passive port that
+# the FTP server opens later.
+FTP_GUEST_ADDRESS := 10.0.2.100
+
+empty :=
+space := $(empty) $(empty)
+comma := ,
+
+# The ^ character stands for a space inside an entry, so that the spaces that
+# foreach puts between entries can be replaced by commas.
+# $1: port of the guest, $2: port of the FTP server
+FTP_FWD_ENTRY = guestfwd=tcp:$(FTP_GUEST_ADDRESS):$(1)-cmd:socat^STDIO^TCP:127.0.0.1:$(2)
+FTP_PASSIVE_PORT_LIST := $(shell seq $(subst -, ,$(QEMU_FTP_PASSIVE_PORTS)))
+FTP_FWD_LIST := $(call FTP_FWD_ENTRY,1234,$(QEMU_FTP_PORT)) \
+    $(foreach port,$(FTP_PASSIVE_PORT_LIST),$(call FTP_FWD_ENTRY,$(port),$(port)))
+FTP_FWD := $(subst ^,$(space),$(subst $(space),$(comma),$(strip $(FTP_FWD_LIST))))
+
+NETFWD_USER := user,net=10.0.2.0/16,dhcpstart=10.0.2.10,host=10.0.2.2,restrict=on
+NETFWD := -net '$(NETFWD_USER),$(FTP_FWD)'
 
 # Build applications
 # $1 is the name of the base image
