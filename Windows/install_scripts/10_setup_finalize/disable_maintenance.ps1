@@ -31,9 +31,11 @@ $folders = @(
     "Work Folders"
 )
 
+# ngen.exe needs the .NET Framework tasks to queue work, e.g., when Office is
+# installed. ngen.bat does this work during the image build.
 $tasks = Get-ScheduledTask -TaskPath "\Microsoft\*" | Where-Object {
     $folder = $_.TaskPath.Replace("\Microsoft\Windows\", "").Split("\")[0]
-    ($folder -ne "Windows Defender") -and
+    ($folder -notin @("Windows Defender", ".NET Framework")) -and
         (($null -ne $_.Settings.MaintenanceSettings) -or ($folders -contains $folder) -or
          ($_.TaskPath -like "\Microsoft\XblGameSave\*"))
 }

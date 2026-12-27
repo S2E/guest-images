@@ -87,6 +87,10 @@ reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Office\{{version}}\Word\S
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Office\{{version}}\Excel\Security\FileValidation" /v EnableOnLoad /t REG_DWORD /d 0 /f
 reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Office\{{version}}\PowerPoint\Security\FileValidation" /v EnableOnLoad /t REG_DWORD /d 0 /f
 
+:: Office installs .NET assemblies (Windows 10 images only)
+ver | find "10.0" > nul
+if %ERRORLEVEL% == 0 call c:\s2e\ngen.bat
+
 c:\Python27\python.exe e:\upload_guestfs.py e:\guest_files.txt 10.0.2.100:1234 {{ guestfs }} c:\
 
 :end

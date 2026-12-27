@@ -4,6 +4,7 @@
 cd /d %~dp0
 copy snapshot.bat c:\s2e
 copy wait_idle.ps1 c:\s2e
+copy ngen.bat c:\s2e
 
 echo ==^> Rename computer
 cmd.exe /c "powershell.exe Rename-Computer -NewName S2E-GUEST -force"
@@ -33,6 +34,7 @@ ver | find "10.0" > nul
 if not %ERRORLEVEL% == 0 goto not10
 echo ==^> Disabling maintenance work
 PowerShell.exe -ExecutionPolicy Unrestricted -File disable_maintenance.ps1
+call ngen.bat
 :not10
 
 timeout 60
