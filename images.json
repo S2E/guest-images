@@ -180,7 +180,7 @@
       },
       "hw": {
         "default_disk_size": "30G",
-        "default_snapshot_size": "2G",
+        "default_snapshot_size": "3G",
         "nic": "e1000",
         "cpu": "core2duo"
       }
