@@ -45,6 +45,10 @@ QEMU_KVM ?= -enable-kvm
 # Guest VMs connect to that FTP server to upload their files (guestfs).
 QEMU_FTP_PORT ?= 1234
 
+# Range of ports (first-last) that the FTP server uses for passive data
+# connections.
+QEMU_FTP_PASSIVE_PORTS ?= 1235-1266
+
 # Where to store final images
 ifeq ("$(OUTDIR)","")
 OUTDIR := $(shell pwd)/output
