@@ -1,0 +1,22 @@
+Windows Registry Editor Version 5.00
+
+; The login screen of Windows 10 draws a blurred background and animations.
+; Without a graphics card, dwm.exe renders them in software, which takes more
+; than a minute in S2E.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System]
+"DisableLogonBackgroundImage"=dword:00000001
+"DisableAcrylicBackgroundOnLogon"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Personalization]
+"NoLockScreen"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"EnableFirstLogonAnimation"=dword:00000000
+
+; The login screen runs as the SYSTEM account, which uses this profile.
+[HKEY_USERS\.DEFAULT\Control Panel\Desktop]
+"UserPreferencesMask"=hex:90,12,01,80,10,00,00,00
+
+[HKEY_USERS\.DEFAULT\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
