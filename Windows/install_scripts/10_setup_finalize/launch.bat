@@ -3,6 +3,7 @@
 
 cd /d %~dp0
 copy snapshot.bat c:\s2e
+copy wait_idle.ps1 c:\s2e
 
 echo ==^> Rename computer
 cmd.exe /c "powershell.exe Rename-Computer -NewName S2E-GUEST -force"
