@@ -15,8 +15,16 @@ devcon disable *"PCI\VEN_1022&DEV_2000"
 
 :notxp
 
-:: Wait for various services to calm down
+:: Wait for various services to calm down. On Windows 10, the image build disables
+:: the maintenance work (see disable_maintenance.ps1), so waiting until the guest
+:: is idle is enough.
+ver | find "10.0" > nul
+if %ERRORLEVEL% == 0 goto waitidle
 timeout 600
+goto waitdone
+:waitidle
+PowerShell.exe -ExecutionPolicy Bypass -File c:\s2e\wait_idle.ps1 > com1 2>&1
+:waitdone
 
 if not %ERRORLEVEL% == 0 goto notxp1
 :: This service causes 100% cpu usage on snapshot resume, disable it right before taking the snaphot.
