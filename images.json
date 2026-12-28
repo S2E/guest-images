@@ -18,7 +18,8 @@
       "hw": {
         "default_disk_size": "8G",
         "default_snapshot_size": "256M",
-        "nic": "e1000"
+        "nic": "e1000",
+        "cpu": "qemu64,vendor=AuthenticAMD,family=6,model=2,stepping=3,+svm,+abm,+sse4a,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -39,7 +40,8 @@
       "hw": {
         "default_disk_size": "8G",
         "default_snapshot_size": "256M",
-        "nic": "e1000"
+        "nic": "e1000",
+        "cpu": "qemu64,vendor=AuthenticAMD,family=6,model=2,stepping=3,+svm,+abm,+sse4a,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -60,7 +62,8 @@
       "hw": {
         "default_disk_size": "8G",
         "default_snapshot_size": "256M",
-        "nic": "e1000"
+        "nic": "e1000",
+        "cpu": "qemu32,vendor=GenuineIntel,family=6,model=3,stepping=3,level=13,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -81,7 +84,8 @@
       "hw": {
         "default_disk_size": "8G",
         "default_snapshot_size": "256M",
-        "nic": "e1000"
+        "nic": "e1000",
+        "cpu": "qemu64,vendor=AuthenticAMD,family=6,model=2,stepping=3,+svm,+abm,+sse4a,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -105,7 +109,7 @@
         "default_disk_size": "12G",
         "default_snapshot_size": "256M",
         "nic": "pcnet",
-        "cpu": "core2duo"
+        "cpu": "qemu32,vendor=GenuineIntel,family=6,model=3,stepping=3,level=13,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -130,7 +134,7 @@
         "default_disk_size": "30G",
         "default_snapshot_size": "2G",
         "nic": "e1000",
-        "cpu": "core2duo"
+        "cpu": "qemu64,vendor=AuthenticAMD,family=6,model=2,stepping=3,+svm,+abm,+sse4a,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -156,7 +160,7 @@
         "default_disk_size": "30G",
         "default_snapshot_size": "2G",
         "nic": "e1000",
-        "cpu": "core2duo"
+        "cpu": "qemu32,vendor=GenuineIntel,family=6,model=3,stepping=3,level=13,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     },
 
@@ -182,7 +186,7 @@
         "default_disk_size": "30G",
         "default_snapshot_size": "3G",
         "nic": "e1000",
-        "cpu": "core2duo"
+        "cpu": "qemu64,vendor=AuthenticAMD,family=6,model=2,stepping=3,+svm,+abm,+sse4a,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
       }
     }
   }

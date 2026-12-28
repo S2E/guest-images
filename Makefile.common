@@ -88,6 +88,10 @@ OS_NAME = $(call GET_SETTING,$(1),os.name)
 DISK_SIZE ?= $(call GET_SETTING,$(1),hw.default_disk_size)
 SNAPSHOT_SIZE ?= $(call GET_SETTING,$(1),hw.default_snapshot_size)
 NIC ?= $(call GET_SETTING,$(1),hw.nic)
+
+# The CPU with which images run in S2E and with which Windows is installed in KVM.
+# Snapshots only work with the CPU with which they were taken. The vendor must be set,
+# because QEMU uses that of the host by default.
 CPU ?= $(call GET_SETTING,$(1),hw.cpu)
 
 GETQEMU = $(S2E_INSTALL_ROOT)/bin/qemu-system-$(call OS_ARCH,$(1))
