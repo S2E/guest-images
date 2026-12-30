@@ -75,8 +75,23 @@ echo ==^> Turning off System Restore Service
 sc config srservice start= disabled
 
 echo ==^> Turning off pagefile
+:: With a pagefile, S2E would concretize the memory that Windows pages out
 wmic computersystem set AutomaticManagedPagefile=False
 wmic pagefileset delete
+
+echo ==^> Enabling crash dumps
+:: The build looks for a crash dump on the disk after each installation step.
+:: 10_setup_finalize disables the dumps in the final image.
+ver | find "5.1" > nul
+if %ERRORLEVEL% == 0 (
+    rem Windows XP can write dumps only to the pagefile. It is off again in S2E.
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v CrashDumpEnabled /t REG_DWORD /d 2 /f
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "c:\pagefile.sys 2050 2050" /f
+) else (
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v DedicatedDumpFile /t REG_SZ /d c:\crash.dmp /f
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v DumpFileSize /t REG_DWORD /d 2048 /f
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v IgnorePagefileSize /t REG_DWORD /d 1 /f
+)
 
 echo ==^> Password never expires
 wmic path Win32_UserAccount where Name='s2e' set PasswordExpires=false

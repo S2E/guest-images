@@ -123,7 +123,8 @@ RUN_QEMU_KVM = \
 	-serial file:$(5)_serial.txt \
 	-smp cores=4,threads=1,sockets=1 \
 	-periodic-screenshot $(5)_screenshots \
-	$(6)
+	$(6) && \
+	$(SRC)/scripts/check_install_step.sh $(2) $(5)
 
 # This is a hack to inject guest tools into the 07_install_software.iso image.
 # TODO: figure out how to do it better
@@ -265,6 +266,7 @@ define TEMPLATE_BASE_WINDOWS_IMAGE
 		-cdrom $(TMPDIR)/$1/20_tcg_reboot.iso \
 		-serial file:$(TMPDIR)/$1/tcg_serial.txt \
 		-periodic-screenshot $(TMPDIR)/$1/tcg_screenshots
+	$(SRC)/scripts/check_install_step.sh $$@ $(TMPDIR)/$1/tcg
 
 	@# This must be done here because the registry keys are protected in the guest
 	$(call INFO_MSG,[$1] Disabling Windows Defender...)
@@ -425,6 +427,7 @@ define TEMPLATE_APPLICATION_SNAPSHOT
 	fi
 
 	cp --reflink=auto "$(OUTDIR)/$1/image.raw.s2e" $$@
+	$(SRC)/scripts/set_crash_dumps.sh on $$@ $(call TO_VAR_OS_VERSION,$1)
 	$(call RUN_QEMU_KVM,$1,$$@,$3,$(TMPDIR)/$1/$2/scripts.iso,$(TMPDIR)/$1/$2/image.raw.s2e,$(NETFWD))
 
 	if [ -f "$(SRC)/Windows/install_scripts/$4/postcheck.sh" ]; then \
@@ -433,6 +436,7 @@ define TEMPLATE_APPLICATION_SNAPSHOT
 
 	@# Reboot to complete installation
 	$(call RUN_QEMU_KVM,$1,$$@,$3,$(TMPDIR)/$1/$2/scripts.iso,$(TMPDIR)/$1/$2/image.raw.s2e_reboot,)
+	$(SRC)/scripts/set_crash_dumps.sh off $$@ $(call TO_VAR_OS_VERSION,$1)
 
   $(OUTDIR)/$1/$2/image.raw.s2e.ready: $(OUTDIR)/$1/$2/image.raw.s2e
 	rm -f "$$@"

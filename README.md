@@ -291,6 +291,10 @@ If something goes wrong, proceed as follows:
 * Check that Virtual Box, VMware, or any other virtualization software is not running. It interferes with KVM.
   This should not be a problem if you use ``s2e image_build``, which checks this before starting the build process.
 
+* The build fails if Windows crashes during an installation step or if the step does not run until its end. If there is a
+  crash dump, the build copies it to ``.tmp-output``, next to the screenshots of that step (``*_crash.dmp``). You can open
+  it with WinDbg.
+
 * If you need to debug an intermediate installation step on Windows, set ```DEBUG_INTERMEDIATE_RULES``` to 1.
   The makefile will checkpoint the disk images after each build step. If you abort the build, it will restart
   the aborted step using a fresh image copy from the previous build step.
