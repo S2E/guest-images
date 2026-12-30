@@ -14,3 +14,6 @@ for %%f in (Framework Framework64) do (
         )
     )
 )
+
+:: The echo state also applies to the script that calls this one
+@echo on

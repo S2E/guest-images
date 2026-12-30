@@ -37,5 +37,17 @@ PowerShell.exe -ExecutionPolicy Unrestricted -File disable_maintenance.ps1
 call ngen.bat
 :not10
 
+echo ==^> Disabling crash dumps
+:: This takes effect at the next boot. 20_tcg_reboot deletes the files.
+ver | find "5.1" > nul
+if %ERRORLEVEL% == 0 (
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v CrashDumpEnabled /t REG_DWORD /d 3 /f
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "" /f
+) else (
+    reg delete "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v DedicatedDumpFile /f
+    reg delete "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v DumpFileSize /f
+    reg delete "HKLM\SYSTEM\CurrentControlSet\Control\CrashControl" /v IgnorePagefileSize /f
+)
+
 timeout 60
 shutdown /r /t 0
