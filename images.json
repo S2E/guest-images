@@ -160,7 +160,7 @@
         "default_disk_size": "30G",
         "default_snapshot_size": "2G",
         "nic": "e1000",
-        "cpu": "qemu32,vendor=GenuineIntel,family=6,model=3,stepping=3,level=13,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+vaes,+bmi1,+bmi2,+adx,+xsave,+xsaveopt,+xgetbv1,+avx,+avx2,+f16c,+fma"
+        "cpu": "qemu32,vendor=GenuineIntel,family=6,model=3,stepping=3,level=13,+ssse3,+sse4.1,+sse4.2,+popcnt,+movbe,+aes,+pclmulqdq,+sha-ni,+bmi1,+bmi2,+adx"
       }
     },
 
