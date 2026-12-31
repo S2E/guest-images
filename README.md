@@ -17,9 +17,8 @@ copies images for intermediate build steps and copy-on-write will save you a lot
 ## Installing dependencies
 
 ```
-sudo apt-get install libguestfs-tools genisoimage python-pip python-magic xz-utils podman uidmap p7zip-full pxz libhivex-bin fuse jigdo-file cloud-image-utils
+sudo apt-get install libguestfs-tools genisoimage python3-jinja2 jq socat xz-utils podman uidmap p7zip-full libhivex-bin fuse3 jigdo-file cloud-image-utils
 sudo apt-get build-dep fakeroot linux-image$(uname -r)
-sudo pip install jinja2
 
 # This is necessary for guestfish to work
 sudo chmod +r /boot/vmlinuz*
@@ -76,13 +75,13 @@ S2E_INSTALL_ROOT=/home/user/s2e/build/opt \
 The build should take around 30 minutes. The images will be placed in the ```output``` directory, which looks like this:
 
 ```
-./debian-8.7.1-i386/image.json
-./debian-8.7.1-i386/image.raw.s2e
-./debian-8.7.1-i386/image.raw.s2e.ready
+./debian-12.5-i386/image.json
+./debian-12.5-i386/image.raw.s2e
+./debian-12.5-i386/image.raw.s2e.ready
 
-./debian-8.7.1-x86_64/image.json
-./debian-8.7.1-x86_64/image.raw.s2e
-./debian-8.7.1-x86_64/image.raw.s2e.ready
+./debian-12.5-x86_64/image.json
+./debian-12.5-x86_64/image.raw.s2e
+./debian-12.5-x86_64/image.raw.s2e.ready
 
 ```
 
